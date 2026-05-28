@@ -1,0 +1,116 @@
+<Window x:Class="PDFLearningTool.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PDF Learning Tool - HSK 5" Height="800" Width="1200"
+        Background="#F5F5F5" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="350"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- PDF Viewer Area -->
+        <StackPanel Grid.Column="0" Orientation="Vertical">
+            <!-- Toolbar -->
+            <StackPanel Orientation="Horizontal" Height="50" Background="#2C3E50" Margin="0,0,0,10">
+                <Button Command="{Binding OpenPDFCommand}" 
+                        Content="📂 Mở PDF" 
+                        Padding="15,12" Margin="10,0" 
+                        Background="#3498DB" Foreground="White" 
+                        FontSize="14" FontWeight="Bold" Cursor="Hand"/>
+                <Button Command="{Binding SaveProgressCommand}" 
+                        Content="💾 Lưu tiến độ" 
+                        Padding="15,12" Margin="10,0" 
+                        Background="#27AE60" Foreground="White" 
+                        FontSize="14" FontWeight="Bold" Cursor="Hand"/>
+                <TextBlock Text="{Binding DocumentInfo}" 
+                           Foreground="White" 
+                           VerticalAlignment="Center" 
+                           Margin="20,0" FontSize="14" FontWeight="Bold"/>
+            </StackPanel>
+
+            <!-- Navigation -->
+            <StackPanel Orientation="Horizontal" Height="40" Background="#ECF0F1" Margin="0,0,0,10">
+                <Button Command="{Binding PreviousPageCommand}" 
+                        Content="◀ Trang trước" 
+                        Padding="12,8" Margin="10" 
+                        Background="#95A5A6" Foreground="White" FontSize="12" Cursor="Hand"/>
+                <TextBlock Text="{Binding CurrentPage, StringFormat='Trang: {0}'}" 
+                           VerticalAlignment="Center" Margin="20,0" FontSize="13" FontWeight="Bold"/>
+                <Button Command="{Binding NextPageCommand}" 
+                        Content="Trang sau ▶" 
+                        Padding="12,8" Margin="10" 
+                        Background="#95A5A6" Foreground="White" FontSize="12" Cursor="Hand"/>
+            </StackPanel>
+
+            <!-- PDF Content Placeholder -->
+            <Border BorderBrush="#BDC3C7" BorderThickness="1" Margin="10">
+                <Grid Background="White">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="📄" FontSize="60" TextAlignment="Center"/>
+                        <TextBlock Text="Mở một file PDF để bắt đầu học" 
+                                   TextAlignment="Center" 
+                                   FontSize="16" Foreground="#7F8C8D" Margin="0,10,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </StackPanel>
+
+        <!-- Notes Sidebar -->
+        <StackPanel Grid.Column="1" Orientation="Vertical" Background="White" Margin="10">
+            <TextBlock Text="📝 Ghi Chú" FontSize="16" FontWeight="Bold" Margin="10" Foreground="#2C3E50"/>
+
+            <!-- Add Note Section -->
+            <Border BorderBrush="#BDC3C7" BorderThickness="1" Margin="10,0,10,10" Padding="10" Background="#ECF0F1">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="Thêm ghi chú mới:" FontSize="12" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <TextBox Text="{Binding NoteContent, UpdateSourceTrigger=PropertyChanged}"
+                             Height="60" 
+                             Padding="10"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             Foreground="#2C3E50"
+                             Background="White"
+                             BorderBrush="#95A5A6"/>
+                    <Button Command="{Binding AddNoteCommand}" 
+                            Content="➕ Thêm Ghi Chú" 
+                            Padding="10,8" Margin="0,10,0,0"
+                            Background="#3498DB" Foreground="White" 
+                            FontWeight="Bold" Cursor="Hand"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Notes List -->
+            <TextBlock Text="Ghi chú trang này:" FontSize="12" FontWeight="Bold" Margin="10,10,10,5" Foreground="#2C3E50"/>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,0,10">
+                <ItemsControl ItemsSource="{Binding Notes}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="#BDC3C7" BorderThickness="1" Margin="10,5" Padding="10" Background="#F9F9F9">
+                                <StackPanel Orientation="Vertical">
+                                    <TextBlock Text="{Binding Content}" 
+                                               TextWrapping="Wrap"
+                                               Foreground="#2C3E50"
+                                               FontSize="12" Margin="0,0,0,5"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding CreatedAt, StringFormat='⏰ {0:HH:mm}'}" 
+                                                   Foreground="#7F8C8D" 
+                                                   FontSize="10"/>
+                                        <Button Command="{Binding DataContext.DeleteNoteCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                CommandParameter="{Binding .}"
+                                                Content="🗑️" 
+                                                Background="Transparent"
+                                                Foreground="#E74C3C"
+                                                Padding="5,0"
+                                                Margin="5,0,0,0"
+                                                Cursor="Hand"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </StackPanel>
+    </Grid>
+</Window>
